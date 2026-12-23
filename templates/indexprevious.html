@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Music Recommender</title>
+</head>
+<body>
+    <h2>RhythmSense</h2>
+
+    <form method="POST">
+        <label>Enter keywords:</label>
+        <input type="text" name="keywords" required><br><br>
+
+        <label>Energy (0 = calm, 1 = loud):</label>
+        <input type="number" name="energy" step="0.1" min="0" max="1" required><br><br>
+
+        <button type="submit">Recommend</button>
+    </form>
+
+    <hr>
+
+    {% if recommendations %}
+        <h3>Top 5 Songs</h3>
+        <ul>
+        {% for song in recommendations %}
+            <li>
+                <b>{{ song.track_name }}</b> – {{ song.artists }}
+            </li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Music Recommender</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ---------- GLOBAL ---------- */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background: linear-gradient(135deg,#1d2671,#c33764);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+}
+
+/* ---------- CONTAINER ---------- */
+.container{
+    width:90%;
+    max-width:1100px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter: blur(14px);
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 25px 45px rgba(0,0,0,0.4);
+}
+
+/* ---------- HEADER ---------- */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+header h1{
+    font-size:2rem;
+    letter-spacing:1px;
+}
+
+header span{
+    color:#ffd369;
+}
+
+/* ---------- SEARCH ---------- */
+.search-box{
+    display:flex;
+    gap:10px;
+}
+
+.search-box input{
+    width:250px;
+    padding:12px 15px;
+    border:none;
+    outline:none;
+    border-radius:30px;
+    font-size:0.9rem;
+}
+
+.search-box button{
+    padding:12px 20px;
+    border:none;
+    border-radius:30px;
+    background:#ffd369;
+    color:#000;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.search-box button:hover{
+    background:#fff;
+}
+
+/* ---------- SECTIONS ---------- */
+.section-title{
+    font-size:1.3rem;
+    margin-bottom:15px;
+}
+
+/* ---------- CARD GRID ---------- */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+/* ---------- MUSIC CARD ---------- */
+.card{
+    background:rgba(255,255,255,0.18);
+    border-radius:15px;
+    padding:15px;
+    transition:0.4s;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:translateY(-8px) scale(1.02);
+    background:rgba(255,255,255,0.25);
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+.card h3{
+    margin-top:10px;
+    font-size:1rem;
+}
+
+.card p{
+    font-size:0.85rem;
+    opacity:0.8;
+}
+
+/* ---------- FOOTER ---------- */
+footer{
+    margin-top:30px;
+    text-align:center;
+    font-size:0.85rem;
+    opacity:0.7;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:600px){
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+    .search-box input{
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    
+    <header>
+        <h1>🎵 <span>Rhythm</span>Sense</h1>
+        <form method="POST">
+        <div class="search-box">
+            <input type="text" name="keywords" placeholder="Search mood, artist, genre(3)...">
+            <button>GO!!!</button>
+            
+            <label>Energy (0 = calm, 1 = loud):</label>
+            <input type="number" name="energy" step="0.1" min="0" max="1" required><br><br>
+        </div>
+        </form>
+    </header>
+
+    <section>
+        <h2 class="section-title">Top 4 Picks for you</h2>
+         {% if recommendations %}
+    <div class="grid">
+        {% for song in recommendations %}
+        <div class="card">
+            <img src="
+                {% if loop.index == 1 %}
+                    https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4
+                {% elif loop.index == 2 %}
+                    https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2
+                {% elif loop.index == 3 %}
+                    https://images.unsplash.com/photo-1515378791036-0648a3ef77b2
+                {% else %}
+                    https://images.unsplash.com/photo-1510915361894-db8b60106cb1
+                {% endif %}
+            ">
+            <h3>{{ song.track_name }}</h3>
+            <p>{{ song.artists }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</section>
+    <footer>
+        © 2026 Music Recommender • Designed with ❤️
+    </footer>
+
+</div>
+
+</body>
+</html>
