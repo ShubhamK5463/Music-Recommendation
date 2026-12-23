@@ -1,61 +1,98 @@
-# RhythmSense 🎵
 
-A content-based music recommender built with Flask and scikit-learn. Type a mood, artist or genre, pick an energy level, and get up to 4 song picks.
+<h1 align="center">🎵 RhythmSense 🎵</h1>
 
-## How it works
+<p align="center">
+  A Python-based music recommendation web application that suggests songs based on user preferences, keywords, and energy levels.
+</p>
 
-1. Your keywords are lowercased and stripped of digits and punctuation.
-2. They are vectorized with a pre-fitted TF-IDF model and compared to every song using cosine similarity.
-3. Songs with no keyword match are dropped.
-4. The rest are ranked by a weighted score:
+---
 
-```
-score = 0.7 × text similarity + 0.3 × energy closeness
-energy closeness = 1 − |song energy − your energy|
-```
+## ✨ Features
 
-The dataset has about 114,000 tracks across 114 genres.
+- Search songs using keywords, artists, genres, or moods.
+- Choose your preferred energy level.
+- Get up to 4 personalized song recommendations.
+- Find similar songs using TF-IDF and Cosine Similarity.
+- Simple and user-friendly interface.
 
-## Tech stack
+---
+## 📸 Application Preview
 
-Python, Flask, pandas, scikit-learn, HTML/CSS
+<p align="center">
+  <img src="output.png" alt="RhythmSense Output" width="800">
+</p>
 
-## Project structure
+---
 
-```
-├── app.py                    # Flask app and recommendation logic
-├── requirements.txt
-├── tfidf_model.pkl           # Fitted TF-IDF vectorizer
-├── songs_metadata.pkl        # Song metadata
-└── templates/
-    ├── index.html            # Current UI
-    └── indexprevious.html    # Earlier UI (not used)
-```
+## 🛠️ Technologies Used
 
-## Run locally
+- Python
+- Flask
+- Pandas
+- NumPy
+- Scikit-learn
+- HTML & CSS
+
+---
+
+## ⚙️ Installation & Setup
+
+**1. Clone the repository**
 
 ```bash
-git clone https://github.com/<your-username>/<repo-name>.git
-cd <repo-name>
-python -m venv venv
-source venv/bin/activate      # Windows: venv\Scripts\activate
+git clone https://github.com/your-username/RhythmSense.git
+cd RhythmSense
+```
+
+**2. Install dependencies**
+
+```bash
 pip install -r requirements.txt
+```
+
+**3. Run the application**
+
+```bash
 python app.py
 ```
 
-Open http://127.0.0.1:5000.
+**4. Open in browser**
 
-## Usage
+```text
+http://127.0.0.1:5000/
+```
 
-| Field | Example |
-|---|---|
-| Keywords | `acoustic love` |
-| Energy (0 = calm, 1 = loud) | `0.4` |
+---
 
-## Notes
+## 📂 Project Structure
 
-- Matching is on exact words, so misspellings return no results.
-- The same song can appear in the dataset more than once, so results may repeat.
-- `app.py` runs with `debug=True`. Turn it off before deploying publicly.
-- Only load `.pkl` files you trust: unpickling can run arbitrary code.
-- Card images are stock photos from Unsplash, not album art.
+```text
+RhythmSense/
+│
+├── app.py
+├── requirements.txt
+├── songs_metadata.pkl
+├── tfidf_model.pkl
+├── output.png
+├── README.md
+│
+└── templates/
+    ├── index.html
+    └── indexprevious.html
+```
+
+---
+
+## 🧠 How It Works
+
+1. Users enter song-related keywords.
+2. TF-IDF converts the input into numerical features.
+3. Cosine Similarity identifies similar songs.
+4. Energy preference helps rank the recommendations.
+5. The top 4 recommended songs are displayed.
+
+---
+
+<p align="center">
+  <i>♫ Your vibe, your playlist, your <b>RhythmSense</b> ♫</i>
+</p>
